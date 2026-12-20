@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --brand-dark-bg: #090D16;
+    --card-bg: #111827;
+    --card-border: #1E293B;
+
+    --brand-teal: #06B6D4;
+    --brand-emerald: #10B981;
+
+    --state-safe: #10B981;
+    --state-safe-bg: rgba(16, 185, 129, 0.12);
+
+    --state-warning: #F59E0B;
+    --state-warning-bg: rgba(245, 158, 11, 0.12);
+
+    --state-danger: #EF4444;
+    --state-danger-bg: rgba(239, 68, 68, 0.15);
+  }
+
+  body {
+    background-color: #090D16;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.1) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(6, 182, 212, 0.1) 0px, transparent 50%),
+      radial-gradient(at 50% 100%, rgba(15, 23, 42, 0.8) 0px, transparent 60%);
+    background-attachment: fixed;
+    color: #F9FAFB;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* Glassmorphism Card System */
+.card-flat {
+  background-color: rgba(17, 24, 39, 0.85);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  border: 1px solid rgba(30, 41, 59, 0.8);
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4), 0 2px 6px -1px rgba(0, 0, 0, 0.2);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-flat:hover {
+  border-color: rgba(16, 185, 129, 0.4);
+  box-shadow: 0 10px 30px -4px rgba(16, 185, 129, 0.12), 0 4px 12px 0 rgba(0, 0, 0, 0.4);
+  transform: translateY(-2px);
+}
+
+.card-elevation-lg {
+  background-color: rgba(17, 24, 39, 0.9);
+  backdrop-filter: blur(16px);
+  border-radius: 16px;
+  border: 1px solid rgba(30, 41, 59, 0.9);
+  box-shadow: 0 12px 40px -6px rgba(0, 0, 0, 0.5), 0 4px 16px -2px rgba(0, 0, 0, 0.3);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-elevation-lg:hover {
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+/* Smooth Fade In Up Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Polished live sensor pulse glow animation */
+@keyframes pulseGlow {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.8);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+.pulse-glow-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background-color: #10B981;
+  border-radius: 9999px;
+  animation: pulseGlow 2s infinite;
+}
+
+/* Floating animation for vehicle visual showcase */
+@keyframes floatVehicle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-vehicle-float {
+  animation: floatVehicle 4s ease-in-out infinite;
+}
+
+/* Thermal hotspot warning ripple */
+@keyframes hotspotRipple {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.animate-hotspot-ripple {
+  animation: hotspotRipple 1.8s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+}
+
+/* Emergency Strobe Warning Animation */
+@keyframes emergencyStrobe {
+  0%, 100% {
+    background-color: rgba(239, 68, 68, 0.12);
+    border-color: rgba(239, 68, 68, 0.6);
+  }
+  50% {
+    background-color: rgba(239, 68, 68, 0.28);
+    border-color: rgba(239, 68, 68, 0.9);
+    box-shadow: 0 0 25px rgba(239, 68, 68, 0.4);
+  }
+}
+
+.animate-emergency-strobe {
+  animation: emergencyStrobe 1.5s ease-in-out infinite;
+}
+
+/* Energy flow shimmering gradient */
+@keyframes energyShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-energy-shimmer {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.05) 0%, rgba(16, 185, 129, 0.25) 50%, rgba(16, 185, 129, 0.05) 100%);
+  background-size: 200% 100%;
+  animation: energyShimmer 3s ease-in-out infinite;
+}
+
+/* Standard sentence case helper */
+.sentence-case {
+  text-transform: none;
+}
